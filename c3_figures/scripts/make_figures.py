@@ -145,7 +145,7 @@ if __name__ == "__main__":
 # 4. 累積標高上昇の説明 -----------------------------------------------------
 def ascent_explained(annotate=True, name="fig_ascent.png"):
     xs = [0, 100, 200, 300, 400, 500, 600, 700, 800, 900, 1000]
-    hs = [10, 14, 11, 17, 15, 18, 13, 15, 9, 10, 6]
+    hs = [10, 14, 11, 17, 15, 18, 14, 16, 12, 9, 6]
     fig, ax = plt.subplots(figsize=(11, 4.2))
     for i in range(len(xs) - 1):
         x0, x1, h0, h1 = xs[i], xs[i + 1], hs[i], hs[i + 1]
