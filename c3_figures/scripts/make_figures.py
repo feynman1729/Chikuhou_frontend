@@ -173,8 +173,8 @@ def ascent_explained(annotate=True, name="fig_ascent.png"):
     ax.set_xlim(-20, 560)
     ax.set_ylim(8, 22.5)
     ax.set_xlabel("出発地からの距離 (m)", color=SUB, fontsize=11)
-    ax.set_ylabel("標高 (m)", color=SUB, fontsize=11, rotation=0, ha="left", va="bottom")
-    ax.yaxis.set_label_coords(-0.01, 1.01)
+    ax.set_ylabel("標高 (m)", color=SUB, fontsize=11, rotation=0, ha="right", va="center")
+    ax.yaxis.set_label_coords(-0.02, 0.5)
     ax.set_xticks([])
     ax.set_yticks([])
     for s in ["top", "right"]:
