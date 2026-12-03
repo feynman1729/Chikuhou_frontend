@@ -143,7 +143,7 @@ if __name__ == "__main__":
 
 
 # 4. 累積標高上昇の説明 -----------------------------------------------------
-def ascent_explained():
+def ascent_explained(annotate=True, name="fig_ascent.png"):
     xs = [0, 100, 200, 300, 400, 500]
     hs = [10, 14, 11, 17, 15, 18]
     fig, ax = plt.subplots(figsize=(9, 4.2))
@@ -151,6 +151,9 @@ def ascent_explained():
     for i in range(len(xs) - 1):
         x0, x1, h0, h1 = xs[i], xs[i + 1], hs[i], hs[i + 1]
         up = h1 > h0
+        if not annotate:
+            ax.plot([x0, x1], [h0, h1], color=BLUE, lw=3, solid_capstyle="round", zorder=3)
+            continue
         ax.plot([x0, x1], [h0, h1], color=BLUE if up else GRID, lw=3.5 if up else 2.5,
                 solid_capstyle="round", zorder=3)
         if up:
@@ -164,7 +167,8 @@ def ascent_explained():
     ax.scatter(xs, hs, s=36, color="white", edgecolor=TEXT, zorder=4)
 
     total = " + ".join(str(u) for u in ups)
-    ax.text(250, 21.2, rf"$A^{{+}}$ = {total} = {sum(ups)} m", ha="center", fontsize=16, color=TEXT)
+    if annotate:
+        ax.text(250, 21.2, rf"$A^{{+}}$ = {total} = {sum(ups)} m", ha="center", fontsize=16, color=TEXT)
 
     ax.set_xlim(-20, 560)
     ax.set_ylim(8, 22.5)
@@ -176,7 +180,8 @@ def ascent_explained():
         ax.spines[s].set_color(GRID)
     ax.tick_params(colors=SUB)
     ax.grid(axis="y", color="#eeeeee", zorder=0)
-    save(fig, "fig_ascent.png")
+    save(fig, name)
 
 
+ascent_explained(annotate=False, name="fig_ascent_profile.png")
 ascent_explained()
