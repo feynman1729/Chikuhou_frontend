@@ -103,9 +103,9 @@ def flow():
         ("勾配を計算", "区間ごとの $g_i$"),
         ("スコアリング", "$A^{+}$ や $S$ で比較"),
     ]
-    fig, ax = plt.subplots(figsize=(12, 2.5))
+    fig, ax = plt.subplots(figsize=(12, 2.1))
     ax.set_xlim(0, 12)
-    ax.set_ylim(0, 2.5)
+    ax.set_ylim(0.4, 2.5)
     ax.axis("off")
 
     w, h, gap, y = 2.65, 1.5, 0.4, 0.75
