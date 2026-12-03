@@ -155,7 +155,7 @@ def ascent_explained(annotate=True, name="fig_ascent.png"):
             ax.plot([x0, x1], [h0, h1], color=BLUE, lw=3, solid_capstyle="round", zorder=3)
             continue
         ax.plot([x0, x1], [h0, h1], color=BLUE if up else GRID, lw=3.5 if up else 2.5,
-                solid_capstyle="round", zorder=3)
+                solid_capstyle="round", zorder=3 if up else 2)
         if up:
             ups.append(h1 - h0)
             ax.annotate("", xy=(x1 + 12, h1), xytext=(x1 + 12, h0),
