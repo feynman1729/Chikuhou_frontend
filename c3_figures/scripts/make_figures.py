@@ -164,7 +164,6 @@ def ascent_explained(annotate=True, name="fig_ascent.png"):
             ax.text(x1 + 20, (h0 + h1) / 2, f"+{h1 - h0} m", va="center", fontsize=13, color=TEXT)
         else:
             ax.text((x0 + x1) / 2 + 8, (h0 + h1) / 2 + 0.6, "下りは 0", ha="left", fontsize=11, color=SUB)
-    ax.scatter(xs, hs, s=36, color="white", edgecolor=TEXT, zorder=4)
 
     total = " + ".join(str(u) for u in ups)
     if annotate:
