@@ -147,7 +147,6 @@ def ascent_explained(annotate=True, name="fig_ascent.png"):
     xs = [0, 100, 200, 300, 400, 500]
     hs = [10, 14, 11, 17, 15, 18]
     fig, ax = plt.subplots(figsize=(9, 4.2))
-    ups = []
     for i in range(len(xs) - 1):
         x0, x1, h0, h1 = xs[i], xs[i + 1], hs[i], hs[i + 1]
         up = h1 > h0
@@ -156,10 +155,6 @@ def ascent_explained(annotate=True, name="fig_ascent.png"):
             continue
         ax.plot([x0, x1], [h0, h1], color=BLUE if up else GRID, lw=3.5 if up else 2.5,
                 solid_capstyle="round", zorder=3 if up else 2)
-        if up:
-            pass
-        else:
-            ax.text((x0 + x1) / 2 + 8, (h0 + h1) / 2 + 0.6, "下りは 0", ha="left", fontsize=11, color=SUB)
 
 
     ax.set_xlim(-20, 560)
