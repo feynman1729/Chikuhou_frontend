@@ -114,7 +114,7 @@ def flow():
         x = x0 + k * (w + gap)
         api = k < 2
         ax.add_patch(FancyBboxPatch((x, y), w, h, boxstyle="round,pad=0,rounding_size=0.15",
-                                    facecolor=LIGHT if api else "white",
+                                    facecolor="white",
                                     edgecolor=BLUE if api else ORANGE, lw=2))
         ax.text(x + w / 2, y + h / 2, title, ha="center", va="center", fontsize=12, color=TEXT)
         if k < 3:
