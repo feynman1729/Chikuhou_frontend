@@ -116,8 +116,7 @@ def flow():
         ax.add_patch(FancyBboxPatch((x, y), w, h, boxstyle="round,pad=0,rounding_size=0.15",
                                     facecolor=LIGHT if api else "white",
                                     edgecolor=BLUE if api else ORANGE, lw=2))
-        ax.text(x + w / 2, y + h * 0.63, title, ha="center", va="center", fontsize=12, color=TEXT)
-        ax.text(x + w / 2, y + h * 0.3, sub, ha="center", va="center", fontsize=11, color=SUB)
+        ax.text(x + w / 2, y + h / 2, title, ha="center", va="center", fontsize=12, color=TEXT)
         if k < 3:
             ax.add_patch(FancyArrowPatch((x + w + 0.05, y + h / 2), (x + w + gap - 0.05, y + h / 2),
                                          arrowstyle="-|>", mutation_scale=16, color=SUB, lw=1.5))
