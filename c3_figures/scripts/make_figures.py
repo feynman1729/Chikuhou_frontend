@@ -126,8 +126,7 @@ def flow():
         left = x0 + k0 * (w + gap)
         right = left + 2 * w + gap
         yb = y - 0.22
-        ax.plot([left, left, right, right], [yb + 0.1, yb, yb, yb + 0.1], color=color, lw=1.5)
-        ax.text((left + right) / 2, yb - 0.12, label, ha="center", va="top", fontsize=12, color=TEXT)
+        ax.text((left + right) / 2, yb + 0.05, label, ha="center", va="top", fontsize=12, color=TEXT)
     save(fig, "fig_flow.png")
 
 
