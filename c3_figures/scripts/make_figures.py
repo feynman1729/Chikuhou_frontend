@@ -105,7 +105,7 @@ def flow():
     ]
     fig, ax = plt.subplots(figsize=(12, 2.1))
     ax.set_xlim(0, 12)
-    ax.set_ylim(0.4, 2.5)
+    ax.set_ylim(0.3, 2.5)
     ax.axis("off")
 
     w, h, gap, y = 2.65, 1.5, 0.4, 0.75
@@ -126,7 +126,7 @@ def flow():
         left = x0 + k0 * (w + gap)
         right = left + 2 * w + gap
         yb = y - 0.22
-        ax.text((left + right) / 2, yb + 0.05, label, ha="center", va="top", fontsize=12, color=TEXT)
+        ax.text((left + right) / 2, yb + 0.05, label, ha="center", va="top", fontsize=15, color=TEXT)
     save(fig, "fig_flow.png")
 
 
