@@ -121,13 +121,13 @@ def flow():
             ax.add_patch(FancyArrowPatch((x + w + 0.05, y + h / 2), (x + w + gap - 0.05, y + h / 2),
                                          arrowstyle="-|>", mutation_scale=16, color=SUB, lw=1.5))
 
-    # 凡例
-    ax.add_patch(FancyBboxPatch((x0, 0.2), 0.3, 0.22, boxstyle="round,pad=0,rounding_size=0.05",
-                                facecolor=LIGHT, edgecolor=BLUE, lw=1.5))
-    ax.text(x0 + 0.4, 0.31, "API を呼び出す処理", va="center", fontsize=10, color=SUB)
-    ax.add_patch(FancyBboxPatch((x0 + 2.6, 0.2), 0.3, 0.22, boxstyle="round,pad=0,rounding_size=0.05",
-                                facecolor="white", edgecolor=ORANGE, lw=1.5))
-    ax.text(x0 + 3.0, 0.31, "自前で計算する処理", va="center", fontsize=10, color=SUB)
+    # グループごとのラベル
+    for k0, color, label in [(0, BLUE, "API 呼び出し"), (2, ORANGE, "自前で計算")]:
+        left = x0 + k0 * (w + gap)
+        right = left + 2 * w + gap
+        yb = y - 0.22
+        ax.plot([left, left, right, right], [yb + 0.1, yb, yb, yb + 0.1], color=color, lw=1.5)
+        ax.text((left + right) / 2, yb - 0.12, label, ha="center", va="top", fontsize=12, color=TEXT)
     save(fig, "fig_flow.png")
 
 
