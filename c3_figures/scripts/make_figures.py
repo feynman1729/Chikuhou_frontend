@@ -140,3 +140,43 @@ if __name__ == "__main__":
     metrics_summary()
     flow()
     print("saved to", OUT)
+
+
+# 4. 累積標高上昇の説明 -----------------------------------------------------
+def ascent_explained():
+    xs = [0, 100, 200, 300, 400, 500]
+    hs = [10, 14, 11, 17, 15, 18]
+    fig, ax = plt.subplots(figsize=(9, 4.2))
+    ups = []
+    for i in range(len(xs) - 1):
+        x0, x1, h0, h1 = xs[i], xs[i + 1], hs[i], hs[i + 1]
+        up = h1 > h0
+        ax.plot([x0, x1], [h0, h1], color=BLUE if up else GRID, lw=3.5 if up else 2.5,
+                solid_capstyle="round", zorder=3)
+        if up:
+            ups.append(h1 - h0)
+            ax.annotate("", xy=(x1 + 12, h1), xytext=(x1 + 12, h0),
+                        arrowprops=dict(arrowstyle="-|>", color=ORANGE, lw=1.8))
+            ax.plot([x0, x1 + 12], [h0, h0], color=ORANGE, lw=1, ls=":", zorder=2)
+            ax.text(x1 + 20, (h0 + h1) / 2, f"+{h1 - h0} m", va="center", fontsize=13, color=TEXT)
+        else:
+            ax.text((x0 + x1) / 2 + 8, (h0 + h1) / 2 + 0.6, "下りは 0", ha="left", fontsize=11, color=SUB)
+    ax.scatter(xs, hs, s=36, color="white", edgecolor=TEXT, zorder=4)
+
+    total = " + ".join(str(u) for u in ups)
+    ax.text(250, 21.2, rf"$A^{{+}}$ = {total} = {sum(ups)} m", ha="center", fontsize=16, color=TEXT)
+
+    ax.set_xlim(-20, 560)
+    ax.set_ylim(8, 22.5)
+    ax.set_xlabel("出発地からの距離 (m)", color=SUB, fontsize=11)
+    ax.set_ylabel("標高 (m)", color=SUB, fontsize=11)
+    for s in ["top", "right"]:
+        ax.spines[s].set_visible(False)
+    for s in ["left", "bottom"]:
+        ax.spines[s].set_color(GRID)
+    ax.tick_params(colors=SUB)
+    ax.grid(axis="y", color="#eeeeee", zorder=0)
+    save(fig, "fig_ascent.png")
+
+
+ascent_explained()
