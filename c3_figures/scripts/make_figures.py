@@ -35,7 +35,7 @@ def save(fig, name):
 def gradient_definition():
     fig, ax = plt.subplots(figsize=(8, 4))
     ax.set_xlim(-0.6, 10.8)
-    ax.set_ylim(-1.3, 4.4)
+    ax.set_ylim(-0.9, 4.4)
     ax.axis("off")
 
     # 見やすさのため縦方向を強調して描く
@@ -52,8 +52,6 @@ def gradient_definition():
 
     ax.text(5.2, 3.9, r"$g_i = \dfrac{\Delta h_i}{d_i} \times 100\ [\%]$",
             ha="center", va="center", fontsize=18, color=TEXT)
-    ax.text(5.2, -1.15, "例：100 m 進んで 5 m 上る区間の勾配は 5%（図は縦方向を強調しています）",
-            ha="center", va="top", fontsize=11, color=SUB)
     save(fig, "fig_gradient.png")
 
 
