@@ -98,14 +98,14 @@ def metrics_summary():
 # 3. フロー図 ---------------------------------------------------------------
 def flow():
     steps = [
-        ("① 複数ルートを取得", "Routes API"),
-        ("② 各ルートの標高を取得", "Elevation API"),
-        ("③ 勾配を計算", "区間ごとの $g_i$"),
-        ("④ スコアリング", "$A^{+}$ や $S$ で比較"),
+        ("複数ルートを取得", "Routes API"),
+        ("各ルートの標高を取得", "Elevation API"),
+        ("勾配を計算", "区間ごとの $g_i$"),
+        ("スコアリング", "$A^{+}$ や $S$ で比較"),
     ]
-    fig, ax = plt.subplots(figsize=(12, 3))
+    fig, ax = plt.subplots(figsize=(12, 2.5))
     ax.set_xlim(0, 12)
-    ax.set_ylim(0, 3)
+    ax.set_ylim(0, 2.5)
     ax.axis("off")
 
     w, h, gap, y = 2.65, 1.5, 0.4, 0.75
@@ -121,9 +121,6 @@ def flow():
             ax.add_patch(FancyArrowPatch((x + w + 0.05, y + h / 2), (x + w + gap - 0.05, y + h / 2),
                                          arrowstyle="-|>", mutation_scale=16, color=SUB, lw=1.5))
 
-    ax.text(x0, y + h + 0.35, "出発地・目的地", ha="left", va="center", fontsize=11, color=SUB)
-    ax.text(x0 + 4 * w + 3 * gap, y + h + 0.35, "最もなだらかなルート", ha="right", va="center",
-            fontsize=11, color=SUB)
     # 凡例
     ax.add_patch(FancyBboxPatch((x0, 0.2), 0.3, 0.22, boxstyle="round,pad=0,rounding_size=0.05",
                                 facecolor=LIGHT, edgecolor=BLUE, lw=1.5))
