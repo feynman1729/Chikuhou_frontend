@@ -144,9 +144,9 @@ if __name__ == "__main__":
 
 # 4. 累積標高上昇の説明 -----------------------------------------------------
 def ascent_explained(annotate=True, name="fig_ascent.png"):
-    xs = [0, 100, 200, 300, 400, 500]
-    hs = [10, 14, 11, 17, 15, 18]
-    fig, ax = plt.subplots(figsize=(9, 4.2))
+    xs = [0, 100, 200, 300, 400, 500, 600, 700, 800, 900, 1000]
+    hs = [10, 14, 11, 17, 15, 18, 13, 15, 9, 10, 6]
+    fig, ax = plt.subplots(figsize=(11, 4.2))
     for i in range(len(xs) - 1):
         x0, x1, h0, h1 = xs[i], xs[i + 1], hs[i], hs[i + 1]
         up = h1 > h0
@@ -157,8 +157,8 @@ def ascent_explained(annotate=True, name="fig_ascent.png"):
                 solid_capstyle="round", zorder=3 if up else 2)
 
 
-    ax.set_xlim(-20, 560)
-    ax.set_ylim(8, 20)
+    ax.set_xlim(-20, 1020)
+    ax.set_ylim(4, 20)
     ax.set_xlabel("出発地からの距離", color=SUB, fontsize=11)
     ax.set_ylabel("標高", color=SUB, fontsize=11, rotation=0, ha="right", va="center")
     ax.yaxis.set_label_coords(-0.02, 0.5)
