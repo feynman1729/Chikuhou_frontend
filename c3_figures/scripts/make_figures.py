@@ -165,12 +165,9 @@ def ascent_explained(annotate=True, name="fig_ascent.png"):
         else:
             ax.text((x0 + x1) / 2 + 8, (h0 + h1) / 2 + 0.6, "下りは 0", ha="left", fontsize=11, color=SUB)
 
-    total = " + ".join(str(u) for u in ups)
-    if annotate:
-        ax.text(250, 21.2, rf"$A^{{+}}$ = {total} = {sum(ups)} m", ha="center", fontsize=16, color=TEXT)
 
     ax.set_xlim(-20, 560)
-    ax.set_ylim(8, 22.5)
+    ax.set_ylim(8, 20)
     ax.set_xlabel("出発地からの距離", color=SUB, fontsize=11)
     ax.set_ylabel("標高", color=SUB, fontsize=11, rotation=0, ha="right", va="center")
     ax.yaxis.set_label_coords(-0.02, 0.5)
