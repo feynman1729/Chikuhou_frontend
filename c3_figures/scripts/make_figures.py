@@ -122,7 +122,7 @@ def flow():
                                          arrowstyle="-|>", mutation_scale=16, color=SUB, lw=1.5))
 
     # グループごとのラベル
-    for k0, color, label in [(0, BLUE, "API 呼び出し"), (2, ORANGE, "自前で計算")]:
+    for k0, color, label in [(0, BLUE, "API 呼び出し"), (2, ORANGE, "ローカル計算")]:
         left = x0 + k0 * (w + gap)
         right = left + 2 * w + gap
         yb = y - 0.22
