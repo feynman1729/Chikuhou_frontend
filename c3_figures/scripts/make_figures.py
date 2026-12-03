@@ -157,11 +157,7 @@ def ascent_explained(annotate=True, name="fig_ascent.png"):
         ax.plot([x0, x1], [h0, h1], color=BLUE if up else GRID, lw=3.5 if up else 2.5,
                 solid_capstyle="round", zorder=3 if up else 2)
         if up:
-            ups.append(h1 - h0)
-            ax.annotate("", xy=(x1 + 12, h1), xytext=(x1 + 12, h0),
-                        arrowprops=dict(arrowstyle="-|>", color=ORANGE, lw=1.8))
-            ax.plot([x0, x1 + 12], [h0, h0], color=ORANGE, lw=1, ls=":", zorder=2)
-            ax.text(x1 + 20, (h0 + h1) / 2, f"+{h1 - h0} m", va="center", fontsize=13, color=TEXT)
+            pass
         else:
             ax.text((x0 + x1) / 2 + 8, (h0 + h1) / 2 + 0.6, "下りは 0", ha="left", fontsize=11, color=SUB)
 
